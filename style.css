@@ -4,7 +4,8 @@
     width: 700px;
     height: 700px; 
     gap: 5px;
-    margin: 2em;
+    margin-left: 35em;
+    margin-top: 10em;
 }
 
 .grid-item{
