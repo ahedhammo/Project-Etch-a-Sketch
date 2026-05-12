@@ -1,7 +1,18 @@
-function createGrids(){
-let i = 0
+function gridSizeBtn(){
+const gridSizeBtn = document.querySelector('#btn')
+gridSizeBtn.addEventListener('click', (event) =>{
+    let GridSizePrompt = prompt('what')
+    createGrids(+GridSizePrompt)
+})
+}
+
+let GridSize = gridSizeBtn()
+
+function createGrids(gridSize){
  const gridContainer = document.querySelector("#container")
-while(i < 256){
+gridContainer.innerHTML=""
+let i = 0
+while(i < gridSize*gridSize){
    
     const gridDivs = document.createElement("div")
     gridContainer.appendChild(gridDivs)
@@ -13,13 +24,9 @@ while(i < 256){
 }
 
 }
-function gridSizeBtn(){
-const gridSizeBtn = document.querySelector('#btn')
-gridSizeBtn.addEventListener('click', () =>{
-    let GridSizePrompt = prompt('what')
-    return (+GridSizePrompt)
-})
-}
+
+console.log(GridSize)
+
 createGrids()
 
 
