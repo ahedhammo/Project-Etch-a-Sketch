@@ -13,6 +13,14 @@ while(i < 256){
 }
 
 }
-
+function gridSizeBtn(){
+const gridSizeBtn = document.querySelector('#btn')
+gridSizeBtn.addEventListener('click', () =>{
+    let GridSizePrompt = prompt('what')
+    return (+GridSizePrompt)
+})
+}
 createGrids()
+
+
 

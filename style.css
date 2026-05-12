@@ -17,3 +17,9 @@
 .grid-hover{
     background-color:rgb(255, 0, 0) ;
 }
+
+.text-align{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
