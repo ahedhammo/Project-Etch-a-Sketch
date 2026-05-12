@@ -10,13 +10,15 @@ let GridSize = gridSizeBtn()
 
 function createGrids(gridSize){
  const gridContainer = document.querySelector("#container")
-gridContainer.innerHTML=""
+gridContainer.textContent=""
 let i = 0
 while(i < gridSize*gridSize){
    
     const gridDivs = document.createElement("div")
     gridContainer.appendChild(gridDivs)
     i++;
+    gridDivs.style.width = (500-(gridSize-1)*5) / gridSize + "px"
+    gridDivs.style.height = (500-(gridSize-1)*5) / gridSize + "px"
     gridDivs.classList.add("grid-item")
     gridDivs.addEventListener('mouseover', (event) => {
         event.target.classList.add("grid-hover")
@@ -25,9 +27,7 @@ while(i < gridSize*gridSize){
 
 }
 
-console.log(GridSize)
-
-createGrids()
+createGrids(16)
 
 
 

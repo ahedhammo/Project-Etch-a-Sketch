@@ -1,16 +1,14 @@
 #container{
     display: flex;
     flex-wrap: wrap;
-    width: 700px;
-    height: 700px; 
+    width: 500px;
+    height: 500px; 
     gap: 5px;
-    margin-left: 35em;
-    margin-top: 10em;
+
 }
 
 .grid-item{
-    width: 39.0625px;
-    height: 39.0625px;
+
     background-color: yellowgreen;
 }
 
