@@ -1,100 +1,129 @@
+// ============================================================
+// State
+// ============================================================
 let isDrawing = false
 let isErasing = false
+let rainbowMode = false
+let gapOn = false
 let currentGridSize = 16
+let currentColor = "#9e2525"
 
 
-function random_bg_color() {
-
-    let x = Math.floor(Math.random() * 256);
-    let y = Math.floor(Math.random() * 256);
-    let z = Math.floor(Math.random() * 256);
-
-    let bgColor = "rgb(" + x + "," + y + "," + z + ")";
-
-    return bgColor
+// ============================================================
+// Utilities
+// ============================================================
+function randomColor() {
+    const x = Math.floor(Math.random() * 256)
+    const y = Math.floor(Math.random() * 256)
+    const z = Math.floor(Math.random() * 256)
+    return "rgb(" + x + "," + y + "," + z + ")"
 }
 
-function randomColor(){
-    let letters = '0123456789ABCDEF'
-    let color = '#'
 
-    for(let i = 0; i < 6; i++){
-        color += letters[Math.floor(Math.random()*16)]
+// ============================================================
+// Grid
+// ============================================================
+function createGrids(gridSize) {
+    currentGridSize = gridSize
+
+    const gridContainer = document.querySelector(".container")
+    const gap = 500 / gridSize / 10
+
+    gridContainer.style.gap = gapOn ? gap + "px" : "0"
+    gridContainer.textContent = ""
+
+    for (let i = 0; i < gridSize * gridSize; i++) {
+        const gridDiv = document.createElement("div")
+        gridDiv.classList.add("grid-item")
+
+        if (gapOn) {
+            gridDiv.style.width = (500 - (gridSize - 1) * gap) / gridSize + "px"
+            gridDiv.style.height = (500 - (gridSize - 1) * gap) / gridSize + "px"
+        } else {
+            gridDiv.style.width = 500 / gridSize + "px"
+            gridDiv.style.height = 500 / gridSize + "px"
+        }
+
+        gridDiv.addEventListener('mouseover', (event) => {
+            if (!isDrawing) return
+
+            if (isErasing) {
+                event.target.style.backgroundColor = ""
+            } else if (rainbowMode) {
+                event.target.style.backgroundColor = randomColor()
+            } else {
+                event.target.style.backgroundColor = currentColor
+            }
+        })
+
+        gridContainer.appendChild(gridDiv)
     }
-    return color;
 }
 
-function gridSizeBtn(){
-const gridSizeBtn = document.querySelector('#btn')
-gridSizeBtn.addEventListener('click', () =>{
-    currentGridSize = prompt('what')
-    createGrids(+currentGridSize)
-})
-}
 
-function eraserBtn (){
-    const eraserBtn = document.querySelector("#eraser-btn")
-    eraserBtn.addEventListener('click', () => {
-    isErasing =true
+// ============================================================
+// Controls
+// ============================================================
+function initColorPicker() {
+    document.querySelector("#color-picker").addEventListener('change', (event) => {
+        currentColor = event.target.value
     })
 }
 
-function drawingBtn (){
-    const drawingBtn = document.querySelector("#drawing-btn")
-    drawingBtn.addEventListener('click', () => {
-    isErasing = false
+function initDrawingBtn() {
+    const btn = document.querySelector("#drawing-btn")
+    btn.addEventListener('click', (event) => {
+        isErasing = !isErasing
+        btn.textContent = isErasing ? "Eraser" : "Brush"
+        event.target.classList.toggle("active", isErasing)
     })
 }
 
-function clearBtn(){
-    const clearBtn = document.querySelector("#clear-btn")
-    clearBtn.addEventListener('click', () => {
+function initClearBtn() {
+    document.querySelector("#clear-btn").addEventListener('click', () => {
         createGrids(currentGridSize)
     })
 }
 
-function createGrids(gridSize){
- const gridContainer = document.querySelector(".container")
- const gap =  500 / gridSize / 10
- gridContainer.style.gap = gap + "px"
-gridContainer.textContent=""
-
-
-document.addEventListener("mousedown", () => {
-isDrawing = true
-})
-
-document.addEventListener("mouseup", () => {
-isDrawing = false
-})
-let i = 0
-while(i < gridSize*gridSize){
-   
-    const gridDivs = document.createElement("div")
-    gridContainer.appendChild(gridDivs)
-    i++;
-    gridDivs.style.width = (500-(gridSize-1)*gap) / gridSize + "px"
-    gridDivs.style.height = (500-(gridSize-1)*gap) / gridSize + "px"
-    gridDivs.classList.add("grid-item")
-    gridDivs.addEventListener('mouseover', (event) => {
-        if(isDrawing === true)
-        {if(isErasing === true){
-              event.target.classList.remove("grid-hover")
-        } else{
-            event.target.style.backgroundColor = random_bg_color()}
-        } 
-       else{return}
-       
+function initRainbowBtn() {
+    document.querySelector("#rainbow-btn").addEventListener('click', (event) => {
+        rainbowMode = !rainbowMode
+        event.target.classList.toggle("active", rainbowMode)
     })
 }
 
+function initGapBtn() {
+    document.querySelector("#gap-btn").addEventListener('click', (event) => {
+        gapOn = !gapOn
+        event.target.classList.toggle("active", gapOn)
+        createGrids(currentGridSize)
+    })
 }
 
-drawingBtn()
-eraserBtn()
-gridSizeBtn()
+function initSlider() {
+    const output = document.querySelector('#slider-p')
+    document.querySelector('#slider').addEventListener('input', (event) => {
+        currentGridSize = +event.target.value
+        output.textContent = currentGridSize + ' x ' + currentGridSize
+        createGrids(currentGridSize)
+    })
+}
+
+
+// ============================================================
+// Mouse state
+// ============================================================
+document.addEventListener("mousedown", () => { isDrawing = true })
+document.addEventListener("mouseup", () => { isDrawing = false })
+
+
+// ============================================================
+// Init
+// ============================================================
+initColorPicker()
+initDrawingBtn()
+initClearBtn()
+initRainbowBtn()
+initGapBtn()
+initSlider()
 createGrids(currentGridSize)
-clearBtn()
-
-
-
