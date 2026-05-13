@@ -13,6 +13,15 @@ function createGrids(gridSize){
  const gap =  500 / gridSize / 10
  gridContainer.style.gap = gap + "px"
 gridContainer.textContent=""
+let isDrawing = false
+
+document.addEventListener("mousedown", () => {
+isDrawing = true
+})
+
+document.addEventListener("mouseup", () => {
+isDrawing = false
+})
 let i = 0
 while(i < gridSize*gridSize){
    
@@ -23,7 +32,10 @@ while(i < gridSize*gridSize){
     gridDivs.style.height = (500-(gridSize-1)*gap) / gridSize + "px"
     gridDivs.classList.add("grid-item")
     gridDivs.addEventListener('mouseover', (event) => {
-        event.target.classList.add("grid-hover")
+        if(isDrawing === true)
+        { event.target.classList.add("grid-hover")}
+       else{return}
+       
     })
 }
 
