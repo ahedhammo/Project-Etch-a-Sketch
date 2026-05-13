@@ -1,11 +1,12 @@
 let isDrawing = false
 let isErasing = false
+let currentGridSize = 16
 
 function gridSizeBtn(){
 const gridSizeBtn = document.querySelector('#btn')
 gridSizeBtn.addEventListener('click', () =>{
-    let GridSizePrompt = prompt('what')
-    createGrids(+GridSizePrompt)
+    currentGridSize = prompt('what')
+    createGrids(+currentGridSize)
 })
 }
 
@@ -23,7 +24,12 @@ function drawingBtn (){
     })
 }
 
-
+function clearBtn(){
+    const clearBtn = document.querySelector("#clear-btn")
+    clearBtn.addEventListener('click', () => {
+        createGrids(currentGridSize)
+    })
+}
 
 function createGrids(gridSize){
  const gridContainer = document.querySelector(".container")
@@ -56,19 +62,17 @@ while(i < gridSize*gridSize){
             event.target.classList.add("grid-hover")}
         } 
        else{return}
-    gridDivs.addEventListener('mouseover', (event) => [
-        event.target.isErasing
-    ])
-
        
     })
 }
 
 }
+
 drawingBtn()
 eraserBtn()
 gridSizeBtn()
-createGrids(16)
+createGrids(currentGridSize)
+clearBtn()
 
 
 
