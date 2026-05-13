@@ -7,7 +7,7 @@
 
 .grid-item{
 
-    background-color: yellowgreen;
+    background-color: rgb(107, 116, 114);
 }
 
 .grid-hover{
@@ -19,6 +19,7 @@
     justify-content: center;
     align-items: center;
     margin-top: 5em;
+    gap: 5em;
 }
 
 .center{

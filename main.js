@@ -1,9 +1,19 @@
+let isDrawing = false
+let isErasing = false
+
 function gridSizeBtn(){
 const gridSizeBtn = document.querySelector('#btn')
 gridSizeBtn.addEventListener('click', () =>{
     let GridSizePrompt = prompt('what')
     createGrids(+GridSizePrompt)
 })
+}
+
+function eraserBtn (){
+    const eraserBtn = document.querySelector("#eraser-btn")
+    eraserBtn.addEventListener('click', () => {
+    isErasing =true
+    })
 }
 
 
@@ -13,7 +23,7 @@ function createGrids(gridSize){
  const gap =  500 / gridSize / 10
  gridContainer.style.gap = gap + "px"
 gridContainer.textContent=""
-let isDrawing = false
+
 
 document.addEventListener("mousedown", () => {
 isDrawing = true
@@ -33,13 +43,22 @@ while(i < gridSize*gridSize){
     gridDivs.classList.add("grid-item")
     gridDivs.addEventListener('mouseover', (event) => {
         if(isDrawing === true)
-        { event.target.classList.add("grid-hover")}
+        {if(isErasing === true){
+              event.target.classList.remove("grid-hover")
+        } else{
+            event.target.classList.add("grid-hover")}
+        } 
        else{return}
+    gridDivs.addEventListener('mouseover', (event) => [
+        event.target.isErasing
+    ])
+
        
     })
 }
 
 }
+eraserBtn()
 gridSizeBtn()
 createGrids(16)
 
