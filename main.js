@@ -33,7 +33,7 @@ function clearBtn(){
 
 function createGrids(gridSize){
  const gridContainer = document.querySelector(".container")
- const gap =  500 / gridSize / 10
+ const gap =  0
  gridContainer.style.gap = gap + "px"
 gridContainer.textContent=""
 
