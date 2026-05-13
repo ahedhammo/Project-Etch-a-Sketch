@@ -16,6 +16,13 @@ function eraserBtn (){
     })
 }
 
+function drawingBtn (){
+    const drawingBtn = document.querySelector("#drawing-btn")
+    drawingBtn.addEventListener('click', () => {
+    isErasing = false
+    })
+}
+
 
 
 function createGrids(gridSize){
@@ -58,6 +65,7 @@ while(i < gridSize*gridSize){
 }
 
 }
+drawingBtn()
 eraserBtn()
 gridSizeBtn()
 createGrids(16)
