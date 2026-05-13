@@ -2,6 +2,28 @@ let isDrawing = false
 let isErasing = false
 let currentGridSize = 16
 
+
+function random_bg_color() {
+
+    let x = Math.floor(Math.random() * 256);
+    let y = Math.floor(Math.random() * 256);
+    let z = Math.floor(Math.random() * 256);
+
+    let bgColor = "rgb(" + x + "," + y + "," + z + ")";
+
+    return bgColor
+}
+
+function randomColor(){
+    let letters = '0123456789ABCDEF'
+    let color = '#'
+
+    for(let i = 0; i < 6; i++){
+        color += letters[Math.floor(Math.random()*16)]
+    }
+    return color;
+}
+
 function gridSizeBtn(){
 const gridSizeBtn = document.querySelector('#btn')
 gridSizeBtn.addEventListener('click', () =>{
@@ -33,7 +55,7 @@ function clearBtn(){
 
 function createGrids(gridSize){
  const gridContainer = document.querySelector(".container")
- const gap =  0
+ const gap =  500 / gridSize / 10
  gridContainer.style.gap = gap + "px"
 gridContainer.textContent=""
 
@@ -59,7 +81,7 @@ while(i < gridSize*gridSize){
         {if(isErasing === true){
               event.target.classList.remove("grid-hover")
         } else{
-            event.target.classList.add("grid-hover")}
+            event.target.style.backgroundColor = random_bg_color()}
         } 
        else{return}
        
