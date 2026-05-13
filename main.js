@@ -1,12 +1,12 @@
 function gridSizeBtn(){
 const gridSizeBtn = document.querySelector('#btn')
-gridSizeBtn.addEventListener('click', (event) =>{
+gridSizeBtn.addEventListener('click', () =>{
     let GridSizePrompt = prompt('what')
     createGrids(+GridSizePrompt)
 })
 }
 
-let GridSize = gridSizeBtn()
+
 
 function createGrids(gridSize){
  const gridContainer = document.querySelector(".container")
@@ -40,7 +40,7 @@ while(i < gridSize*gridSize){
 }
 
 }
-
+gridSizeBtn()
 createGrids(16)
 
 
